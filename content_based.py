@@ -1,6 +1,8 @@
 
 
 def build_user_vector(user_id, ratings, movies):
+    #builds the user's taste profile: one score per genre they have rated,
+    #each score being the total of their ratings in that genre.
     #keep only ratings made by this user
     user_ratings = ratings[ratings["userId"] == user_id]
 
@@ -21,6 +23,8 @@ def build_user_vector(user_id, ratings, movies):
     return user_vector
 
 def score_movies(user_vector, movies):
+    #turns a taste profile into a score for every movie in the catalog:
+    #each of a movie's genres adds the user's score for it, summed per movie.
     #one row per movie and genre
     movie_genres = movies[["movieId", "genres"]].explode("genres")
 
