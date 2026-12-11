@@ -54,6 +54,7 @@ if __name__ == "__main__":
         "rating": [5.0, 2.0, 4.0, 3.0, 5.0, 5.0],
     })
 
+
     # The whiteboard example: another user's rating and missing genres
     # must not contribute to user 7's vector.
     result = build_user_vector(7, fake_ratings, fake_movies)
